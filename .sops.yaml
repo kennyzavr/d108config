@@ -1,0 +1,19 @@
+keys:
+  - &yk1 age1yubikey1qvz7p8arklapgqlfxzc945m2pauar3qlcknf2nr6kmwrjnet4gajkq9gcm2
+  - &silicium_root age1lsce99q0g8nmfvgh96yg3cftg7hcv0an64rq6xtjlvx54ax7jd2qt0sj0z
+  - &silicium_kennyzavr age1jaj77fxgulj8medf9w3utftrtwvlclqqcqr750nt3sk8v8rdf9ksayeyv5
+creation_rules:
+  - path_regex: secrets/silicium/root\.yaml$
+    age:
+      - *yk1
+      - *silicium_root
+  - path_regex: secrets/silicium/kennyzavr\.yaml$
+    age:
+      - *yk1
+      - *silicium_kennyzavr
+  - path_regex: secrets/lithium/root\.yaml$
+    age:
+      - *yk1
+  - path_regex: secrets/lithium/kennyzavr\.yaml$
+    age:
+      - *yk1
