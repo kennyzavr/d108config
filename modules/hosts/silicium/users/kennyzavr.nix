@@ -41,25 +41,25 @@
       #   identityFile = config.sops.secrets."thorium/boot/ssh/private-key".path;
       # };
       #
-      # sops.secrets."github/kennyzavr/ssh/private-key" = {
-      #   mode = "0600";
-      # };
-      # programs.ssh.matchBlocks.kennyzavr_github = {
-      #   addKeysToAgent = "5m";
-      #   hostname = "github.com";
-      #   identityFile = config.sops.secrets."github/kennyzavr/ssh/private-key".path;
-      # };
-      #
-      sops.secrets."shadow-shift-studio/gitlab/kennyzavr/ssh/private-key" = {
+      sops.secrets."github/kennyzavr/ssh/private-key" = {
         mode = "0600";
       };
-      programs.ssh.matchBlocks.gitlab-sss = {
+      programs.ssh.matchBlocks.kennyzavr_github = {
         addKeysToAgent = "5m";
-        hostname = "gitlab.shadow-shift-studio.ru";
-        port = 2222;
-        user = "git";
-        identityFile = config.sops.secrets."shadow-shift-studio/gitlab/kennyzavr/ssh/private-key".path;
+        hostname = "github.com";
+        identityFile = config.sops.secrets."github/kennyzavr/ssh/private-key".path;
       };
+      #
+      # sops.secrets."shadow-shift-studio/gitlab/kennyzavr/ssh/private-key" = {
+      #   mode = "0600";
+      # };
+      # programs.ssh.matchBlocks.gitlab-sss = {
+      #   addKeysToAgent = "5m";
+      #   hostname = "gitlab.shadow-shift-studio.ru";
+      #   port = 2222;
+      #   user = "git";
+      #   identityFile = config.sops.secrets."shadow-shift-studio/gitlab/kennyzavr/ssh/private-key".path;
+      # };
       #
       # programs.git = {
       #   settings = {
